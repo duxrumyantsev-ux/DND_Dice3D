@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Кубики для настольных игр</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
+</head>
+<body>
+    <div id="container">
+        <div id="header">
+            <h1>3D Кубики для настольных игр</h1>
+            <div id="results">Результаты броска: <span id="result-values"></span></div>
+            <div id="total">Общая сумма: <span id="total-value">0</span></div>
+        </div>
+        
+        <div id="content">
+            <div id="ui-panel">
+                <div class="panel-section">
+                    <h2>Выберите кубики</h2>
+                    <div class="dice-selector">
+                        <div class="dice-option" data-type="d4">
+                            <div class="dice-icon">D4</div>
+                            <div class="dice-name">Четырехгранник</div>
+                        </div>
+                        <div class="dice-option" data-type="d6">
+                            <div class="dice-icon">D6</div>
+                            <div class="dice-name">Шестигранник</div>
+                        </div>
+                        <div class="dice-option active" data-type="d8">
+                            <div class="dice-icon">D8</div>
+                            <div class="dice-name">Восьмигранник</div>
+                        </div>
+                        <div class="dice-option" data-type="d10">
+                            <div class="dice-icon">D10</div>
+                            <div class="dice-name">Десятигранник</div>
+                        </div>
+                        <div class="dice-option" data-type="d12">
+                            <div class="dice-icon">D12</div>
+                            <div class="dice-name">Двенадцатигранник</div>
+                        </div>
+                        <div class="dice-option" data-type="d20">
+                            <div class="dice-icon">D20</div>
+                            <div class="dice-name">Двадцатигранник</div>
+                        </div>
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="add-dice">Добавить кубик</button>
+                        <button id="clear-dice">Очистить все</button>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <h2>Выбранные кубики</h2>
+                    <div id="selected-dice">
+                        <!-- Список выбранных кубиков будет здесь -->
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <button id="roll-button" disabled>Бросить кубики!</button>
+                </div>
+            </div>
+            
+            <div id="scene-container">
+                <div id="scene"></div>
+                <div id="info">Используйте колесо мыши для приближения/отдаления</div>
+                <div id="debug">Статус: Загрузка...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dice-d4-d6-d8-d20.js"></script>
+    <script src="dice-d10.js"></script>
+    <script src="dice-d12.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

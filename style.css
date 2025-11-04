@@ -1,0 +1,229 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a2a3a, #0d1b2a);
+    color: #e0e0e0;
+    overflow: hidden;
+    height: 100vh;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+#header {
+    background: rgba(13, 27, 42, 0.8);
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #2a4d69;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #4cc9f0;
+    text-shadow: 0 0 5px rgba(76, 201, 240, 0.5);
+}
+
+#results {
+    font-size: 18px;
+    min-height: 30px;
+}
+
+#total {
+    font-weight: bold;
+    color: #f72585;
+    font-size: 20px;
+}
+
+#content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+#ui-panel {
+    width: 250px;
+    background: rgba(13, 27, 42, 0.7);
+    padding: 20px;
+    border-right: 1px solid #2a4d69;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.panel-section {
+    background: rgba(27, 38, 59, 0.8);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #415a77;
+}
+
+h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #4cc9f0;
+    border-bottom: 1px solid #415a77;
+    padding-bottom: 5px;
+}
+
+.dice-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.dice-option {
+    width: 60px;
+    height: 60px;
+    background: rgba(65, 90, 119, 0.5);
+    border: 2px solid #4cc9f0;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.dice-option:hover {
+    background: rgba(76, 201, 240, 0.2);
+    transform: scale(1.05);
+}
+
+.dice-option.active {
+    background: rgba(76, 201, 240, 0.3);
+    box-shadow: 0 0 10px rgba(76, 201, 240, 0.5);
+}
+
+.dice-icon {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.dice-name {
+    font-size: 12px;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+button {
+    padding: 12px;
+    background: linear-gradient(to bottom, #4361ee, #3a0ca3);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.2s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+    background: linear-gradient(to bottom, #4895ef, #4361ee);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    background: #415a77;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+#roll-button {
+    background: linear-gradient(to bottom, #f72585, #b5179e);
+}
+
+#roll-button:hover:not(:disabled) {
+    background: linear-gradient(to bottom, #ff4da6, #f72585);
+}
+
+#selected-dice {
+    min-height: 100px;
+    max-height: 200px;
+    overflow-y: auto;
+    background: rgba(27, 38, 59, 0.5);
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.selected-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+    border-bottom: 1px solid #415a77;
+}
+
+.selected-item:last-child {
+    border-bottom: none;
+}
+
+.remove-dice {
+    color: #f72585;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#scene-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+#scene {
+    width: 100%;
+    height: 100%;
+}
+
+#info {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(13, 27, 42, 0.7);
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    border: 1px solid #415a77;
+}
+
+.dice-result {
+    display: inline-block;
+    margin: 0 5px;
+    padding: 2px 8px;
+    background: rgba(76, 201, 240, 0.2);
+    border-radius: 4px;
+    border: 1px solid #4cc9f0;
+}
+
+#debug {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: #00ff00;
+}
